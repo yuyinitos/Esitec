@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacybeleid | Esitec</title>
+  <meta name="description" content="Hoe Esitec met persoonsgegevens omgaat: welke gegevens ik verwerk, waarvoor, hoe lang ik ze bewaar en welke rechten je hebt. Esitec.nl gebruikt geen cookies of trackers.">
+  <meta name="theme-color" content="#000041">
+  <link rel="canonical" href="https://www.esitec.nl/privacybeleid/">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #000041;
+      --ink-2:    #24245e;
+      --muted:    #5a5a7e;
+      --red:      #ff2600;
+      --red-ink:  #d42000;
+      --peach:    #fff0eb;
+      --peach-2:  #ffd9cf;
+      --paper:    #fbfaf7;
+      --mist:     #f3f3f9;
+      --line:     #e4e4ef;
+      --white:    #ffffff;
+      --shadow:   0 1px 2px rgba(0,0,65,.06), 0 12px 32px -12px rgba(0,0,65,.18);
+      --display:  'Fira Sans', 'Inter', system-ui, sans-serif;
+      --body:     'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color-scheme: light;
+    }
+    body {
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+    @media (max-width: 600px) { .wrap { width: calc(100% - 32px); } }
+
+    h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -.015em; font-weight: 700; text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--ink-2); margin-bottom: 1.1rem;
+    }
+    .eyebrow::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+    .lead { font-size: clamp(1.08rem, 1.5vw, 1.22rem); color: var(--muted); max-width: 680px; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .75rem;
+      font: 600 1rem/1 var(--body); text-decoration: none;
+      padding: .5rem .55rem .5rem 1.4rem; min-height: 52px; border-radius: 999px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s;
+      cursor: pointer; border: 0; white-space: nowrap;
+    }
+    .btn .arrow {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--red); color: var(--white); transition: transform .25s ease;
+    }
+    .btn:hover .arrow { transform: translateX(3px) rotate(-45deg); }
+    .btn-primary { background: var(--ink); color: var(--white); box-shadow: 0 10px 24px -10px rgba(0,0,65,.55); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(0,0,65,.6); }
+
+    /* ── Navigatie ── */
+    .nav-shell { position: sticky; top: 14px; z-index: 50; margin-top: 14px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      background: rgba(255,255,255,.86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border: 1px solid rgba(0,0,65,.08); border-radius: 18px; padding: 10px 10px 10px 22px;
+      box-shadow: 0 8px 30px -14px rgba(0,0,65,.25);
+    }
+    .nav .logo img { height: 28px; width: auto; }
+    .nav-links { display: flex; gap: .25rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .95rem; font-weight: 500; color: var(--ink-2);
+      padding: .55rem .9rem; border-radius: 10px; transition: background .2s;
+    }
+    .nav-links a:hover { background: var(--mist); }
+    .nav .btn { min-height: 46px; padding-left: 1.15rem; font-size: .95rem; }
+    .nav .btn .arrow { width: 32px; height: 32px; }
+    .menu-toggle { display: none; background: none; border: 0; width: 46px; height: 46px; border-radius: 12px; cursor: pointer; color: var(--ink); }
+    .menu-toggle:hover { background: var(--mist); }
+    .mobile-menu { display: none; }
+    @media (max-width: 960px) {
+      .nav-links, .nav .btn { display: none; }
+      .menu-toggle { display: grid; place-items: center; }
+      .mobile-menu {
+        display: block; position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+        background: var(--white); border-radius: 18px; padding: .75rem; box-shadow: var(--shadow);
+        border: 1px solid var(--line); opacity: 0; transform: translateY(-6px); pointer-events: none;
+        transition: opacity .2s, transform .2s;
+      }
+      .mobile-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+      .mobile-menu a { display: block; padding: .85rem 1rem; text-decoration: none; font-weight: 500; border-radius: 10px; }
+      .mobile-menu a:hover { background: var(--mist); }
+      .mobile-menu .btn { display: flex; justify-content: space-between; margin-top: .5rem; }
+    }
+
+    /* ── Kop ── */
+    .page-head { position: relative; padding: clamp(3rem, 7vw, 5rem) 0 clamp(2.5rem, 5vw, 3.5rem); }
+    .page-head::before {
+      content: ''; position: absolute; inset: -120px 0 0; z-index: -1;
+      background:
+        radial-gradient(900px 520px at 85% 30%, var(--peach) 0%, rgba(255,240,235,0) 70%),
+        linear-gradient(180deg, #fff6f2 0%, var(--paper) 100%);
+    }
+    .page-head h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-bottom: 1.2rem; }
+    .page-head .lead + .lead { margin-top: .9rem; font-size: 1.02rem; }
+
+    /* ── Inhoud ── */
+    .terms { padding: 0 0 clamp(4.5rem, 9vw, 7rem); }
+    .terms-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+    @media (max-width: 900px) { .terms-grid { grid-template-columns: 1fr; } }
+
+    .doc-card {
+      position: sticky; top: 110px;
+      background: var(--ink); color: var(--white); border-radius: 24px; padding: 2.2rem 2rem 2rem;
+      box-shadow: 0 20px 40px -20px rgba(0,0,65,.5); overflow: hidden;
+    }
+    @media (max-width: 900px) { .doc-card { position: relative; top: 0; } }
+    .doc-card::after {
+      content: ''; position: absolute; right: -70px; top: -70px; width: 200px; height: 200px; border-radius: 50%;
+      background: var(--red); opacity: .14; pointer-events: none;
+    }
+    .doc-card .ico { width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,.08); display: grid; place-items: center; margin-bottom: 1.4rem; }
+    .doc-card h2 { font-size: 1.6rem; margin-bottom: 1.1rem; }
+    .doc-card .meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.5rem; }
+    .doc-card .meta span { font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
+
+    .facts { list-style: none; display: grid; gap: .85rem; }
+    .facts li { display: flex; gap: .75rem; align-items: flex-start; font-size: .95rem; line-height: 1.45; color: rgba(255,255,255,.82); }
+    .facts li::before {
+      content: ''; flex: none; width: 22px; height: 22px; margin-top: -1px; border-radius: 50%;
+      background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3 3 7-7'/%3E%3C/svg%3E") center / 12px no-repeat;
+    }
+
+    .policy section + section { margin-top: clamp(2.4rem, 4vw, 3rem); }
+    .policy h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); margin-bottom: .85rem; }
+    .policy p { color: var(--muted); max-width: 640px; }
+    .policy p + p { margin-top: .85rem; }
+    .policy a:not(.btn) { color: var(--red-ink); font-weight: 600; text-underline-offset: 3px; }
+
+    .uses { display: grid; gap: .9rem; margin-top: 1.4rem; }
+    .use { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.5rem; }
+    .use h3 { font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .65rem; }
+    .use h3 .ico { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--peach); color: var(--red-ink); display: grid; place-items: center; }
+    .use dl { display: grid; grid-template-columns: 130px 1fr; gap: .7rem 1.2rem; font-size: .94rem; }
+    .use dt { font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); padding-top: .18rem; }
+    .use dd { color: var(--muted); }
+    @media (max-width: 600px) {
+      .use dl { grid-template-columns: 1fr; gap: .2rem; }
+      .use dd + dt { margin-top: .6rem; }
+    }
+
+    .parties { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1.2rem 0 1.2rem; max-width: 640px; }
+    @media (max-width: 600px) { .parties { grid-template-columns: 1fr; } }
+    .parties li { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1rem; font-size: .92rem; color: var(--muted); line-height: 1.45; }
+    .parties strong { display: block; color: var(--ink); font-family: var(--display); font-size: 1rem; margin-bottom: .15rem; }
+
+    .ask {
+      margin-top: clamp(2.4rem, 4vw, 3rem); display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.4rem 1.5rem; border-radius: 18px; border: 1px dashed rgba(0,0,65,.18);
+    }
+    .ask .ico { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--mist); display: grid; place-items: center; }
+    .ask strong { display: block; margin-bottom: .15rem; }
+    .policy .ask p { font-size: .93rem; }
+
+    /* ── Footer ── */
+    footer.site { background: var(--ink); color: rgba(255,255,255,.7); padding: 4.5rem 0 2rem; font-size: .92rem; }
+    .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 2.5rem; }
+    .foot-grid img { height: 30px; width: auto; filter: brightness(0) invert(1); }
+    .foot-grid .logo-inv { display: block; margin-bottom: 1.1rem; }
+    .foot-grid p { max-width: 320px; }
+    .foot-grid h4 { color: var(--white); font-family: var(--display); font-size: 1rem; margin-bottom: 1rem; }
+    .foot-grid ul { list-style: none; display: grid; gap: .55rem; }
+    .foot-grid a { text-decoration: none; }
+    .foot-grid a:hover { color: var(--white); }
+    .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .82rem; }
+    .foot-bottom a { text-decoration: none; }
+    .foot-bottom a:hover, .foot-bottom a[aria-current] { color: var(--white); }
+    .foot-bottom .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: .45rem; }
+    @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATIE -->
+<div class="wrap nav-shell">
+  <nav class="nav" aria-label="Hoofdmenu">
+    <a class="logo" href="../" aria-label="Esitec, naar de homepage"><img src="../logo.png" alt="Esitec" width="110" height="28"></a>
+    <ul class="nav-links">
+      <li><a href="../#diensten">Diensten</a></li>
+      <li><a href="../#aanpak">Aanpak</a></li>
+      <li><a href="../#cases">Cases</a></li>
+      <li><a href="../#producten">Side projects</a></li>
+      <li><a href="../#waarom">Waarom Esitec</a></li>
+    </ul>
+    <a class="btn btn-primary" href="../#contact">Plan een gesprek <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu openen">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h16M3 15h10"/></svg>
+    </button>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../#diensten">Diensten</a>
+      <a href="../#aanpak">Aanpak</a>
+      <a href="../#cases">Cases</a>
+      <a href="../#producten">Side projects</a>
+      <a href="../#waarom">Waarom Esitec</a>
+      <a href="../#inzichten">Inzichten</a>
+      <a class="btn btn-primary" href="../#contact">Plan een gesprek <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">Juridisch</div>
+    <h1>Privacybeleid</h1>
+    <p class="lead">Esitec gaat zorgvuldig om met je persoonsgegevens. Hier lees je welke gegevens ik verwerk, waarvoor ik ze gebruik, hoe lang ik ze bewaar en welke rechten je hebt.</p>
+    <p class="lead">Esitec is de eenmanszaak van Eugène Spaan in Nijmegen, ingeschreven bij de KvK onder nummer 84734485. Esitec is verantwoordelijk voor de verwerkingen op deze pagina.</p>
+  </div>
+</header>
+
+<section class="terms">
+  <div class="wrap terms-grid">
+
+    <aside class="doc-card" aria-labelledby="kort-title">
+      <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h2 id="kort-title">In het kort</h2>
+      <ul class="facts">
+        <li>Geen cookies, analytics of trackers op esitec.nl</li>
+        <li>Ik verwerk alleen wat je zelf stuurt en wat nodig is voor een opdracht</li>
+        <li>Ik verkoop je gegevens niet</li>
+        <li>Je kunt je gegevens altijd inzien, laten aanpassen of laten verwijderen</li>
+      </ul>
+      <div class="meta"><span>Versie 30 november 2026</span></div>
+    </aside>
+
+    <div class="policy">
+
+      <section aria-labelledby="h-site">
+        <h2 id="h-site">Deze website</h2>
+        <p>Esitec.nl plaatst geen cookies en gebruikt geen analytics of trackers. Er is ook geen contactformulier: contact loopt via mail. Lettertypen en afbeeldingen staan op de site zelf, dus je browser haalt bij een bezoek niets op bij andere partijen.</p>
+        <p>De site wordt gehost door GitHub Pages. Zoals elke webserver ziet GitHub daarbij je IP-adres en kan het dat vastleggen om de dienst te beveiligen. Ik heb geen toegang tot die gegevens. Hoe GitHub ermee omgaat, lees je in de <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacyverklaring van GitHub</a>.</p>
+        <p>Klik je door naar een andere site, zoals TafelTour of PrepAlarm, dan valt je bezoek daar niet onder dit privacybeleid.</p>
+      </section>
+
+      <section aria-labelledby="h-gegevens">
+        <h2 id="h-gegevens">Welke gegevens ik verwerk</h2>
+        <p>Ik verwerk persoonsgegevens in twee situaties: als je contact met me opneemt en als je klant bent.</p>
+
+        <div class="uses">
+          <article class="use">
+            <h3><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Als je contact opneemt</h3>
+            <dl>
+              <dt>Gegevens</dt>
+              <dd>Je naam, je mailadres en wat je me schrijft. Stuur je meer mee, zoals je telefoonnummer of de naam van je bedrijf, dan verwerk ik dat ook.</dd>
+              <dt>Waarvoor</dt>
+              <dd>Om je vraag te beantwoorden en, als je daarom vraagt, een voorstel of offerte te maken.</dd>
+              <dt>Grondslag</dt>
+              <dd>Mijn gerechtvaardigd belang om je vraag te beantwoorden. Vraag je om een offerte, dan is de grondslag het voorbereiden van een overeenkomst.</dd>
+              <dt>Bewaartermijn</dt>
+              <dd>Zolang dat nodig is voor ons contact. Vraag je me je mail te verwijderen, dan doe ik dat. Word je klant, dan geldt de termijn hieronder.</dd>
+            </dl>
+          </article>
+
+          <article class="use">
+            <h3><span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>Als je klant bent</h3>
+            <dl>
+              <dt>Gegevens</dt>
+              <dd>Naam en contactgegevens van jou of je contactpersoon, bedrijfsnaam, adres, btw-nummer, afspraken over de opdracht en gegevens over facturen en betalingen.</dd>
+              <dt>Waarvoor</dt>
+              <dd>Om de opdracht uit te voeren, te factureren en mijn administratie bij te houden.</dd>
+              <dt>Grondslag</dt>
+              <dd>De uitvoering van onze overeenkomst en de wettelijke plicht om een administratie bij te houden en te bewaren.</dd>
+              <dt>Bewaartermijn</dt>
+              <dd>7 jaar, zoals de fiscale bewaarplicht voorschrijft.</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-wie">
+        <h2 id="h-wie">Wie je gegevens ziet</h2>
+        <p>Esitec is een eenmanszaak, dus alleen ik werk met je gegevens. Ik gebruik daarvoor diensten van deze partijen:</p>
+        <ul class="parties">
+          <li><strong>Microsoft 365</strong>Voor mail. Microsoft verwerkt je mail in mijn opdracht.</li>
+          <li><strong>iCloud van Apple</strong>Voor het opslaan van facturen en administratie.</li>
+          <li><strong>Knab</strong>De bank waar betalingen binnenkomen.</li>
+          <li><strong>GitHub</strong>Voor het hosten van deze website.</li>
+        </ul>
+        <p>Microsoft, Apple en GitHub zijn Amerikaanse bedrijven. Je gegevens kunnen daardoor ook buiten de Europese Unie worden verwerkt, met de waarborgen die de AVG daarvoor vraagt.</p>
+        <p>Ik verkoop je gegevens niet en deel ze niet met anderen, behalve als de wet dat verplicht, bijvoorbeeld bij een controle door de Belastingdienst.</p>
+      </section>
+
+      <section aria-labelledby="h-namens">
+        <h2 id="h-namens">Gegevens namens klanten</h2>
+        <p>Esitec verwerkt geen persoonsgegevens namens klanten. Komt dat bij een opdracht toch voor, bijvoorbeeld omdat ik een applicatie met gegevens van jouw klanten host of beheer, dan geldt hoofdstuk 2 van de <a href="../algemene-voorwaarden/">algemene voorwaarden</a> met de standaardclausules voor verwerkingen. Jij bent dan verantwoordelijke en Esitec verwerker.</p>
+      </section>
+
+      <section aria-labelledby="h-rechten">
+        <h2 id="h-rechten">Je rechten</h2>
+        <p>Je mag altijd vragen welke gegevens ik van je heb. Je kunt ze ook laten corrigeren of verwijderen, bezwaar maken tegen een verwerking, een verwerking laten beperken of je gegevens opvragen om ze aan een ander te geven. Mail daarvoor naar <a href="#" class="email-link" data-user="info" data-domain="esitec.nl" data-subject="Privacyverzoek">info&#64;esitec&#46;nl</a>. Je krijgt binnen een maand antwoord.</p>
+        <p>Gegevens die ik wettelijk moet bewaren, zoals facturen, kan ik pas verwijderen als de bewaartermijn voorbij is.</p>
+        <p>Ben je niet tevreden over hoe ik met je gegevens omga? Laat het me weten, dan zoeken we samen naar een oplossing. Je kunt ook een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/een-tip-of-klacht-indienen-bij-de-ap" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+      </section>
+
+      <section aria-labelledby="h-wijzigingen">
+        <h2 id="h-wijzigingen">Wijzigingen</h2>
+        <p>Verandert er iets in hoe ik met persoonsgegevens omga, dan pas ik deze pagina aan. Deze versie is van 30 november 2026.</p>
+      </section>
+
+      <div class="ask">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div>
+          <strong>Vragen over je gegevens?</strong>
+          <p>Mail naar <a href="#" class="email-link" data-user="info" data-domain="esitec.nl" data-subject="Privacy">info&#64;esitec&#46;nl</a> met je vraag of verzoek.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo-inv" href="../" aria-label="Esitec, naar de homepage"><img src="../logo.png" alt="Esitec"></a>
+        <p>AI-specialist voor professionele webapplicaties, apps en complete integraties tussen systemen, voor 25% van de traditionele ontwikkelkosten.</p>
+      </div>
+      <div>
+        <h4>Diensten</h4>
+        <ul>
+          <li><a href="../#diensten">AI-integraties &amp; agents</a></li>
+          <li><a href="../#diensten">Webapplicaties &amp; apps</a></li>
+          <li><a href="../#diensten">Systeemintegraties</a></li>
+          <li><a href="../#diensten">Betaalintegraties</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Esitec</h4>
+        <ul>
+          <li><a href="../#aanpak">Aanpak</a></li>
+          <li><a href="../#cases">Cases</a></li>
+          <li><a href="../#producten">Chandra, TafelTour &amp; PrepAlarm</a></li>
+          <li><a href="../#inzichten">Inzichten</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#" class="email-link" data-user="info" data-domain="esitec.nl">info&#64;esitec&#46;nl</a></li>
+          <li>Nijmegen, Nederland</li>
+          <li>KvK 84734485</li>
+          <li>Btw NL004008604B41</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span><span class="dot"></span>© 2026 Esitec · Eugène Spaan</span>
+      <span><a href="./" aria-current="page">Privacybeleid</a> &nbsp;·&nbsp; <a href="../algemene-voorwaarden/">Algemene voorwaarden</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // E-mailadressen pas in de browser opbouwen (bescherming tegen scrapers)
+  document.querySelectorAll('.email-link').forEach(function (el) {
+    var subject = el.dataset.subject ? '?subject=' + encodeURIComponent(el.dataset.subject) : '';
+    el.href = 'mailto:' + el.dataset.user + '@' + el.dataset.domain + subject;
+  });
+
+  // Mobiel menu
+  var toggle = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }
+  });
+</script>
+</body>
+</html>
