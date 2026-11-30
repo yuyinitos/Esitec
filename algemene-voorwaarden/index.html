@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algemene voorwaarden | Esitec</title>
+  <meta name="description" content="Op alle aanbiedingen, opdrachten en overeenkomsten van Esitec zijn de NLdigital Voorwaarden van toepassing. Bekijk of download ze hier als PDF.">
+  <meta name="theme-color" content="#000041">
+  <link rel="canonical" href="https://www.esitec.nl/algemene-voorwaarden/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #000041;
+      --ink-2:    #24245e;
+      --muted:    #5a5a7e;
+      --red:      #ff2600;
+      --red-ink:  #d42000;
+      --peach:    #fff0eb;
+      --peach-2:  #ffd9cf;
+      --paper:    #fbfaf7;
+      --mist:     #f3f3f9;
+      --line:     #e4e4ef;
+      --white:    #ffffff;
+      --shadow:   0 1px 2px rgba(0,0,65,.06), 0 12px 32px -12px rgba(0,0,65,.18);
+      --display:  'Fira Sans', 'Inter', system-ui, sans-serif;
+      --body:     'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color-scheme: light;
+    }
+    body {
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+
+    .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+    @media (max-width: 600px) { .wrap { width: calc(100% - 32px); } }
+
+    h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -.015em; font-weight: 700; text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .55rem;
+      font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--ink-2); margin-bottom: 1.1rem;
+    }
+    .eyebrow::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+    .lead { font-size: clamp(1.08rem, 1.5vw, 1.22rem); color: var(--muted); max-width: 680px; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: .75rem;
+      font: 600 1rem/1 var(--body); text-decoration: none;
+      padding: .5rem .55rem .5rem 1.4rem; min-height: 52px; border-radius: 999px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s;
+      cursor: pointer; border: 0; white-space: nowrap;
+    }
+    .btn .arrow {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--red); color: var(--white); transition: transform .25s ease;
+    }
+    .btn:hover .arrow { transform: translateX(3px) rotate(-45deg); }
+    .btn-primary { background: var(--ink); color: var(--white); box-shadow: 0 10px 24px -10px rgba(0,0,65,.55); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(0,0,65,.6); }
+    .btn-light { background: var(--white); color: var(--ink); }
+    .btn-light:hover { transform: translateY(-2px); }
+    .btn-light:hover .arrow { transform: translateY(2px); }
+
+    /* ── Navigatie ── */
+    .nav-shell { position: sticky; top: 14px; z-index: 50; margin-top: 14px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      background: rgba(255,255,255,.86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      border: 1px solid rgba(0,0,65,.08); border-radius: 18px; padding: 10px 10px 10px 22px;
+      box-shadow: 0 8px 30px -14px rgba(0,0,65,.25);
+    }
+    .nav .logo img { height: 28px; width: auto; }
+    .nav-links { display: flex; gap: .25rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .95rem; font-weight: 500; color: var(--ink-2);
+      padding: .55rem .9rem; border-radius: 10px; transition: background .2s;
+    }
+    .nav-links a:hover { background: var(--mist); }
+    .nav .btn { min-height: 46px; padding-left: 1.15rem; font-size: .95rem; }
+    .nav .btn .arrow { width: 32px; height: 32px; }
+    .menu-toggle { display: none; background: none; border: 0; width: 46px; height: 46px; border-radius: 12px; cursor: pointer; color: var(--ink); }
+    .menu-toggle:hover { background: var(--mist); }
+    .mobile-menu { display: none; }
+    @media (max-width: 960px) {
+      .nav-links, .nav .btn { display: none; }
+      .menu-toggle { display: grid; place-items: center; }
+      .mobile-menu {
+        display: block; position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+        background: var(--white); border-radius: 18px; padding: .75rem; box-shadow: var(--shadow);
+        border: 1px solid var(--line); opacity: 0; transform: translateY(-6px); pointer-events: none;
+        transition: opacity .2s, transform .2s;
+      }
+      .mobile-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+      .mobile-menu a { display: block; padding: .85rem 1rem; text-decoration: none; font-weight: 500; border-radius: 10px; }
+      .mobile-menu a:hover { background: var(--mist); }
+      .mobile-menu .btn { display: flex; justify-content: space-between; margin-top: .5rem; }
+    }
+
+    /* ── Kop ── */
+    .page-head { position: relative; padding: clamp(3rem, 7vw, 5rem) 0 clamp(2.5rem, 5vw, 3.5rem); }
+    .page-head::before {
+      content: ''; position: absolute; inset: -120px 0 0; z-index: -1;
+      background:
+        radial-gradient(900px 520px at 85% 30%, var(--peach) 0%, rgba(255,240,235,0) 70%),
+        linear-gradient(180deg, #fff6f2 0%, var(--paper) 100%);
+    }
+    .page-head h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin-bottom: 1.2rem; }
+    .page-head .lead + .lead { margin-top: .9rem; font-size: 1.02rem; }
+
+    /* ── Inhoud ── */
+    .terms { padding: 0 0 clamp(4.5rem, 9vw, 7rem); }
+    .terms-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+    @media (max-width: 900px) { .terms-grid { grid-template-columns: 1fr; } }
+
+    .doc-card {
+      position: sticky; top: 110px;
+      background: var(--ink); color: var(--white); border-radius: 24px; padding: 2.2rem 2rem 2rem;
+      box-shadow: 0 20px 40px -20px rgba(0,0,65,.5); overflow: hidden;
+    }
+    @media (max-width: 900px) { .doc-card { position: relative; top: 0; } }
+    .doc-card::after {
+      content: ''; position: absolute; right: -70px; top: -70px; width: 200px; height: 200px; border-radius: 50%;
+      background: var(--red); opacity: .14; pointer-events: none;
+    }
+    .doc-card .ico { width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,.08); display: grid; place-items: center; margin-bottom: 1.4rem; }
+    .doc-card h2 { font-size: 1.6rem; margin-bottom: .7rem; }
+    .doc-card p { color: rgba(255,255,255,.75); font-size: .95rem; }
+    .doc-card .meta { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.3rem 0 1.6rem; }
+    .doc-card .meta span { font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
+    .doc-card .btn { width: 100%; justify-content: space-between; }
+
+    .terms-body h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: .9rem; }
+    .terms-body > p { color: var(--muted); max-width: 640px; margin-bottom: 1.8rem; }
+    .chapters { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; counter-reset: h; }
+    @media (max-width: 600px) { .chapters { grid-template-columns: 1fr; } }
+    .chapters li {
+      counter-increment: h; display: flex; align-items: center; gap: .9rem;
+      background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem;
+      font-size: .95rem; font-weight: 500; color: var(--ink-2); line-height: 1.35;
+    }
+    .chapters li::before {
+      content: counter(h); flex: none; width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--mist);
+      font: 700 .82rem/1 var(--display); color: var(--ink);
+    }
+    .chapters li.always { background: var(--peach); border-color: var(--peach-2); }
+    .chapters li.always::before { background: var(--red); color: var(--white); }
+    .chapters li small { display: block; font-size: .78rem; font-weight: 600; color: var(--red-ink); }
+
+    .ask {
+      margin-top: 2.2rem; display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.4rem 1.5rem; border-radius: 18px; border: 1px dashed rgba(0,0,65,.18);
+    }
+    .ask .ico { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--mist); display: grid; place-items: center; }
+    .ask strong { display: block; margin-bottom: .15rem; }
+    .ask p { font-size: .93rem; color: var(--muted); }
+    .ask a { color: var(--red-ink); font-weight: 600; }
+
+    /* ── Footer ── */
+    footer.site { background: var(--ink); color: rgba(255,255,255,.7); padding: 4.5rem 0 2rem; font-size: .92rem; }
+    .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 2.5rem; }
+    .foot-grid img { height: 30px; width: auto; filter: brightness(0) invert(1); }
+    .foot-grid .logo-inv { display: block; margin-bottom: 1.1rem; }
+    .foot-grid p { max-width: 320px; }
+    .foot-grid h4 { color: var(--white); font-family: var(--display); font-size: 1rem; margin-bottom: 1rem; }
+    .foot-grid ul { list-style: none; display: grid; gap: .55rem; }
+    .foot-grid a { text-decoration: none; }
+    .foot-grid a:hover { color: var(--white); }
+    .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .82rem; }
+    .foot-bottom a { text-decoration: none; }
+    .foot-bottom a:hover, .foot-bottom a[aria-current] { color: var(--white); }
+    .foot-bottom .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: .45rem; }
+    @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .foot-grid { grid-template-columns: 1fr; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATIE -->
+<div class="wrap nav-shell">
+  <nav class="nav" aria-label="Hoofdmenu">
+    <a class="logo" href="../" aria-label="Esitec, naar de homepage"><img src="../logo.png" alt="Esitec" width="110" height="28"></a>
+    <ul class="nav-links">
+      <li><a href="../#diensten">Diensten</a></li>
+      <li><a href="../#aanpak">Aanpak</a></li>
+      <li><a href="../#cases">Cases</a></li>
+      <li><a href="../#producten">Side projects</a></li>
+      <li><a href="../#waarom">Waarom Esitec</a></li>
+    </ul>
+    <a class="btn btn-primary" href="../#contact">Plan een gesprek <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu openen">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h16M3 15h10"/></svg>
+    </button>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../#diensten">Diensten</a>
+      <a href="../#aanpak">Aanpak</a>
+      <a href="../#cases">Cases</a>
+      <a href="../#producten">Side projects</a>
+      <a href="../#waarom">Waarom Esitec</a>
+      <a href="../#inzichten">Inzichten</a>
+      <a class="btn btn-primary" href="../#contact">Plan een gesprek <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="eyebrow">Juridisch</div>
+    <h1>Algemene voorwaarden</h1>
+    <p class="lead">Op alle aanbiedingen, opdrachten en overeenkomsten van Esitec zijn de NLdigital Voorwaarden van toepassing, tenzij we schriftelijk iets anders afspreken.</p>
+    <p class="lead">NLdigital is de brancheorganisatie voor de digitale sector in Nederland. Haar voorwaarden zijn speciaal geschreven voor ICT-dienstverlening, zoals het ontwikkelen, onderhouden en hosten van software.</p>
+  </div>
+</header>
+
+<section class="terms">
+  <div class="wrap terms-grid">
+
+    <aside class="doc-card" aria-labelledby="doc-title">
+      <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+      <h2 id="doc-title">NLdigital Voorwaarden 2020</h2>
+      <p>De volledige tekst, zoals NLdigital die heeft gedeponeerd bij de Rechtbank Midden-Nederland, locatie Utrecht.</p>
+      <div class="meta"><span>PDF</span><span>20 pagina's</span><span>326 kB</span></div>
+      <a class="btn btn-light" href="NLdigital-Voorwaarden-NL-2020.pdf" target="_blank" rel="noopener" type="application/pdf">Open de voorwaarden <span class="arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v9M4 8l4 4 4-4"/></svg></span></a>
+    </aside>
+
+    <div class="terms-body">
+      <h2>Zo zijn ze opgebouwd</h2>
+      <p>Hoofdstuk 1 met de algemene bepalingen geldt altijd. De andere hoofdstukken gelden daarnaast, afhankelijk van wat je bij Esitec afneemt. Bouw ik een webapplicatie voor je, dan geldt bijvoorbeeld ook hoofdstuk 5. Verwerk ik daarbij persoonsgegevens namens jou, dan geldt ook hoofdstuk 2.</p>
+
+      <ol class="chapters">
+        <li class="always"><span>Algemene bepalingen<small>Geldt altijd</small></span></li>
+        <li>Standaardclausules voor verwerkingen</li>
+        <li>Software-as-a-Service (SaaS)</li>
+        <li>Programmatuur</li>
+        <li>Ontwikkeling programmatuur en websites</li>
+        <li>Onderhoud van programmatuur en support</li>
+        <li>Advisering en consultancy</li>
+        <li>Detacheringsdiensten</li>
+        <li>Opleiding en trainingen</li>
+        <li>Hosting</li>
+        <li>Koop van apparatuur</li>
+        <li>Huur van apparatuur</li>
+        <li>Onderhoud van apparatuur</li>
+      </ol>
+
+      <div class="ask">
+        <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div>
+          <strong>Vragen over de voorwaarden?</strong>
+          <p>Mail naar <a href="#" class="email-link" data-user="info" data-domain="esitec.nl" data-subject="Algemene voorwaarden">info&#64;esitec&#46;nl</a>. Wil je de voorwaarden liever per mail ontvangen? Dan stuur ik ze je kosteloos toe.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo-inv" href="../" aria-label="Esitec, naar de homepage"><img src="../logo.png" alt="Esitec"></a>
+        <p>AI-specialist voor professionele webapplicaties, apps en complete integraties tussen systemen, voor 25% van de traditionele ontwikkelkosten.</p>
+      </div>
+      <div>
+        <h4>Diensten</h4>
+        <ul>
+          <li><a href="../#diensten">AI-integraties &amp; agents</a></li>
+          <li><a href="../#diensten">Webapplicaties &amp; apps</a></li>
+          <li><a href="../#diensten">Systeemintegraties</a></li>
+          <li><a href="../#diensten">Betaalintegraties</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Esitec</h4>
+        <ul>
+          <li><a href="../#aanpak">Aanpak</a></li>
+          <li><a href="../#cases">Cases</a></li>
+          <li><a href="../#producten">Chandra, TafelTour &amp; PrepAlarm</a></li>
+          <li><a href="../#inzichten">Inzichten</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#" class="email-link" data-user="info" data-domain="esitec.nl">info&#64;esitec&#46;nl</a></li>
+          <li>Nijmegen, Nederland</li>
+          <li>KvK 84734485</li>
+          <li>Btw NL004008604B41</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span><span class="dot"></span>© 2026 Esitec · Eugène Spaan</span>
+      <span><a href="../#privacy">Privacybeleid</a> &nbsp;·&nbsp; <a href="./" aria-current="page">Algemene voorwaarden</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // E-mailadressen pas in de browser opbouwen (bescherming tegen scrapers)
+  document.querySelectorAll('.email-link').forEach(function (el) {
+    var subject = el.dataset.subject ? '?subject=' + encodeURIComponent(el.dataset.subject) : '';
+    el.href = 'mailto:' + el.dataset.user + '@' + el.dataset.domain + subject;
+  });
+
+  // Mobiel menu
+  var toggle = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }
+  });
+</script>
+</body>
+</html>
