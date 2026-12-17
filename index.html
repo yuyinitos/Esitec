@@ -412,6 +412,8 @@
     .chandra .kicker { color: #c7a36a; margin-bottom: .15rem; }
     .chandra h3 { margin-bottom: .75rem; }
     .chandra p { color: rgba(245,239,230,.76); margin-bottom: 1.4rem; }
+    .chandra .feats { margin-bottom: 1.2rem; }
+    .ch-label { font-family: inherit; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(199,163,106,.85); margin-bottom: .6rem; }
     .chandra .feats li { color: rgba(245,239,230,.82); }
     .chandra .feats li::before { background: #c7a36a; }
     .ch-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1.4rem; }
@@ -419,7 +421,6 @@
     .ch-stats strong { display: block; font-family: var(--display); font-weight: var(--display-weight); font-size: 1.4rem; line-height: 1.1; }
     .ch-stats span { display: block; font-size: .78rem; line-height: 1.3; margin-top: .2rem; color: rgba(245,239,230,.62); }
     .chandra .foot { border-color: rgba(199,163,106,.22); }
-    .chandra .stack { color: rgba(245,239,230,.58); }
     .chandra .link-arrow { color: #c7a36a; }
     .ch-shot { position: relative; border-left: 1px solid rgba(199,163,106,.18); display: flex; flex-direction: column; justify-content: center; padding: clamp(1rem, 2vw, 1.5rem); background: #0d0a08; }
     .ch-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(199,163,106,.2); box-shadow: 0 22px 44px -20px rgba(0,0,0,.85); }
@@ -983,27 +984,32 @@
                 <h3>In bed with Chandra</h3>
               </div>
             </div>
-            <p>Eigen product, samen met intimiteitscoach Chandra: begeleide audio-oefeningen van ongeveer dertig minuten, geordend in modules per levensfase. Hier heb ik AI-first bouwen het verst doorgetrokken. Alle code is met Claude Code geschreven, alle stemmen komen uit ElevenLabs met timing per woord, en de huisstijl, de schermen en de website zijn met AI ontworpen. De oefeningen zelf komen van Chandra.</p>
+            <p>Eigen product, samen met intimiteitscoach Chandra: begeleide audio-oefeningen voor koppels van een half uur tot een uur, geordend in modules per levensfase. Sinds december 2026 live in de App Store en Google Play. Hier heb ik AI-first bouwen het verst doorgetrokken. Alle code is met Claude Code geschreven, alle stemmen komen uit ElevenLabs met timing per woord, en de huisstijl, de schermen en de website zijn met AI ontworpen. De oefeningen zelf komen van Chandra.</p>
+            <h4 class="ch-label">In de app</h4>
             <ul class="feats">
               <li>Drie luistermodi: samen, één oortje of duo</li>
-              <li>Twee telefoons synchroon op aparte sporen</li>
-              <li>Eigen stem en taal per luisteraar</li>
+              <li>Duo: ieder een eigen spoor, stem en taal</li>
+              <li>De stem noemt jullie voornamen</li>
+              <li>Meelezen: elk woord licht op als het klinkt</li>
+            </ul>
+            <h4 class="ch-label">Onder de motorkap</h4>
+            <ul class="feats">
               <li>Audiokern in Rust voor iOS, Android en web</li>
-              <li>Contentpijplijn van script naar opname</li>
-              <li>Versleuteld, geen trackers of advertenties</li>
+              <li>Studio: Chandra publiceert zelf, zonder app-update</li>
+              <li>Elke opname nagekeken met Speech to Text</li>
+              <li>End-to-end versleuteld, zonder trackers</li>
             </ul>
             <div class="ch-stats">
-              <div><strong>3</strong><span>luistermodi</span></div>
-              <div><strong>4</strong><span>modules per levensfase</span></div>
-              <div><strong>feb 2027</strong><span>in de stores</span></div>
+              <div><strong>16</strong><span>oefeningen in 2 modules</span></div>
+              <div><strong>3</strong><span>uitspraken: NL, Vlaams, Engels</span></div>
+              <div><strong>Live</strong><span>App Store en Google Play</span></div>
             </div>
             <div class="foot">
-              <span class="stack">Expo · Rust · WebAssembly · Supabase · ElevenLabs · Claude Code</span>
               <a class="link-arrow" href="https://inbedwithchandra.com">inbedwithchandra.com <span aria-hidden="true">→</span></a>
             </div>
           </div>
           <figure class="ch-shot">
-            <img src="assets/chandra-home.webp" alt="Homepage van In bed with Chandra met de kop: Intimiteit, met aandacht. Samen, in jullie eigen tempo." width="1280" height="820" loading="lazy">
+            <img src="assets/chandra-home.webp" alt="Homepage van In bed with Chandra met de kop: Intimiteit, met aandacht en meer gevoel. Daaronder knoppen naar de App Store en Google Play." width="1280" height="820" loading="lazy">
           </figure>
         </div>
       </article>
